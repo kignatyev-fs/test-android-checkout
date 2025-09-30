@@ -1,0 +1,4 @@
+2025-09-24 15:45:11.567 INFO  org.testng.internal.Utils - [TestNG] Running:
+  /Users/kignatyev/Library/Caches/JetBrains/IntelliJIdea2025.2/temp-testng-customsuite.xml
+
+2025-09-24 15:45:17.604 INFO  com.fastspring.tests.android.AppiumTest - APPIUM Session ID: 5f9a8a5e-6234-4db2-bad9-bf8e1dc9ab8c

@@ -1,0 +1,134 @@
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Benchmark1NetStore Supercell-like Checkout Tester 4 WebView</title>
+
+
+    <script
+            id="fsc-api"
+            src="https://sbl.onfastspring.com/sbl/1.0.5/fastspring-builder.min.js"
+            type="text/javascript"
+            data-storefront="konstantinbenchmark1netstore.test.qa.onfastspring.com/embedded-Supercell"
+            data-access-key="AE26RQX_RQONVEWNOSA41G"
+    >
+    </script>
+
+
+    <script>
+        let product1 = 'perpetual1';
+        let now = new Date()
+        let suffix = "" + now.getDate() + "." + now.getHours() + "." + now.getMinutes() + "." + now.getSeconds();
+        let email = "kignatyev+perf" + suffix + "@fastspring.com";
+        let payloadToEncrypt = {
+            "contact": {
+                "email": email,
+                "firstName": "Konstantin",
+                "lastName": "PerfTest" + suffix,
+                "country": "US"
+            },
+            "items":
+                [
+                    {
+                        "product": product1,
+                        "image": "https://fastspring.com/wp-content/uploads/2020/02/capture1-website-example.jpg",
+                        "quantity": 2
+                        /*   "pricing": {
+                               "price": {
+                                   "USD": 100.00
+                               }
+                       } */
+                    }
+                ]
+        };
+        //
+        let encryptedPayload = {securePayload: '', secureKey: ''}
+
+        async function encryptPayload() {
+            try {
+                const data = await fetch('https://qa-validator-api.fastspring.com/address/encrypt', {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payloadToEncrypt),
+                });
+                const jsonData = await data.json();
+                encryptedPayload = jsonData.response
+                console.log("securePayload", encryptedPayload);
+            } catch (e) {
+                console.error("fetch error", e)
+            }
+        }
+
+        async function addSecureProduct() {
+            console.info("adding secure product");
+            fastspring.builder.reset();
+            fastspring.builder.secure(encryptedPayload.securePayload, encryptedPayload.secureKey);
+        }
+
+        function addProduct() {
+            console.info("adding product")
+            fastspring.builder.add(product1);
+        }
+
+        function callGame() {
+            console.info("call game")
+            window.fsCheckoutListener.checkoutResult("Success" + new Date().getTime())
+        }
+
+
+        function checkout() {
+            console.info("checkout")
+
+            // document.write("<div id=\"fsc-embedded-checkout-container\" style=\"width: 500px;height: 500px\"></div>")
+            const coEl = document.createElement("div")
+            coEl.setAttribute("id", "fsc-embedded-checkout-container")
+            const body = document.getElementsByTagName("body").item(0)
+            body.appendChild(coEl)
+
+            fastspring.builder.checkout();
+
+        }
+
+        function setEmail(email) {
+            document.getElementById("message").innerHTML = "setEmail " + email;
+            alert("setEmail " + email)
+        }
+
+        window.fsSetEmail = setEmail
+        window.fsCheckout = checkout
+        window.fsAddProduct = addProduct
+        window.encryptPayload = encryptPayload
+        window.addSecureProduct = addSecureProduct
+
+    </script>
+</head>
+<body>
+<br/>
+<h2>
+    <b>QA</b> Benchmark1NetStore Supercell like site 4 WebView
+</h2>
+
+<br/>
+<div id="message"></div>
+
+<a href="supergame://orders/ordid123?status=success">supergame-link</a> &nbsp;&nbsp;
+<button id="call-game" onclick="callGame()">supergame-webview-link</button> &nbsp;&nbsp;
+<button id="add-product" onclick="addProduct()">add product</button>
+&nbsp;&nbsp;
+<button id="encrypt-payload" onclick="encryptPayload()">encrypt payload</button>
+<button id="add-secure-product" onclick="addSecureProduct()">add secure product</button>
+&nbsp;&nbsp;
+<button id="checkout" onclick="checkout()">checkout</button>
+
+<!--<img src="https://cdn.onfastspring.com/themes/images/payment/cc.svg" width="200">-->
+
+<!--- The following DIV element will become the container for embedded checkout.
+Place this DIV element in the page, wherever the embedded checkout is expected to be placed --->
+<!--<div id="fsc-embedded-checkout-container" style="width: 500px;height: 500px">-->
+
+<!--</div>-->
+
+
+</body>
