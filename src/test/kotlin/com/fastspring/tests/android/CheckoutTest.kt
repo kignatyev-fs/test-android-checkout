@@ -1,5 +1,6 @@
 package com.fastspring.tests.android
 
+
 import io.appium.java_client.AppiumBy
 import org.openqa.selenium.By
 import org.openqa.selenium.WebElement
@@ -18,6 +19,7 @@ class CheckoutTest : AppiumTest() {
         )
         Assert.assertNotNull(buyButtonElement)
         buyButtonElement!!.click()
+        Thread.sleep(3000)
         val contextNames = driver.getContextHandles()
         for (contextName in contextNames) {
             if (contextName.contains("WEBVIEW")) {
@@ -25,27 +27,27 @@ class CheckoutTest : AppiumTest() {
                 break
             }
         }
+
         val addProductButton = WebDriverWait(driver, Duration.ofSeconds(10)).until<WebElement?>(
-            ExpectedConditions.presenceOfElementLocated(By.xpath("//android.widget.Button[@resource-id='add-product']"))
+            ExpectedConditions.presenceOfElementLocated(By.xpath("//button[@id=\"add-product\"]"))
         )
 
         Assert.assertNotNull(addProductButton)
-        storeSnapshot("initial-view")
         addProductButton!!.click()
         Thread.sleep(1000)
 
-        val checkoutButton = driver.findElement(By.xpath("//android.widget.Button[@resource-id='checkout']"))
+        val checkoutButton = driver.findElement(By.xpath("//button[@id=\"checkout\"]"))
         checkoutButton.click()
         Thread.sleep(6000)
         //        String emailFieldXpath = "//android.widget.EditText[@resource-id='contact-email']";
 //        WebElement emailField = new WebDriverWait(driver, Duration.ofSeconds(30)).until(ExpectedConditions.presenceOfElementLocated(By.xpath(emailFieldXpath)));
 //        Assert.assertNotNull(emailField);
 //        emailField.sendKeys("kignatyev+androidtest@fastspring.com");
-        storeSnapshot("checkout-loaded")
+//        storeSnapshot("checkout-loaded",driver)
 
         executeCreditCardPurchase()
-        Thread.sleep(5000)
-        storeSnapshot("purchase-completed")
+//        Thread.sleep(5000)
+//        storeSnapshot("purchase-completed",driver)
     }
 
     private fun executeCreditCardPurchase() {
@@ -58,19 +60,25 @@ class CheckoutTest : AppiumTest() {
         val postalCodeXpath = "//android.widget.EditText[@resource-id='postal']"
         val buyButtonXpath = "//android.widget.Button[@text='Pay $110.30']" // bad button, must have ID
 
-        fillInputAt(emailXpath, "kignatyev+android@fastspring.com")
-        fillInputAt(fNameXpath, "Konstantin")
-        fillInputAt(lNameXpath, "Ignatyev")
-        fillInputAt(ccNumXpath, "4242424242424242")
-        fillInputAt(ccSecurityXpath, "*HRJX")
-        fillInputAt(ccExpireMMYYXpath, "1229")
-        fillInputAt(postalCodeXpath, "98034")
-        Thread.sleep(5000)//need time to calculate  taxes
+        val popupIframe = driver.findElement(By.id("fsc-popup-frame"))
+        driver.switchTo().frame(popupIframe)
+        val em = driver.findElement( By.id("contact-email"))
+
+        fillInputAtId("contact-email", "kignatyev+android@fastspring.com")
+        fillInputAtId("contact-first-name", "Konstantin")
+        fillInputAtId("contact-last-name", "Ignatyev")
+        fillInputAtId("card-number", "4242424242424242")
+        fillInputAtId("card-security", "*HRJX")
+        fillInputAtId("card-expire-month-yea", "1229")
+        fillInputAtId("postal", "98034")
+        Thread.sleep(5000)//need time to calculate taxes
         clickOn(buyButtonXpath)
         Thread.sleep(5000)
-        storeSnapshot("after-clicking-buy")
     }
 
+    private fun fillInputAtId(id: String, data: String) {
+        driver.findElement( By.id(id)).sendKeys(data)
+    }
 
 
     private fun clickOn(xpath: String) {

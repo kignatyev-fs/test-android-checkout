@@ -11,9 +11,9 @@ accessKey: BROWSERSTACK_ACCESS_KEY
 # ======================
 # The following capabilities are used to set up reporting on BrowserStack:
 # Set 'projectName' to the name of your project. Example, Marketing Website
-projectName: BrowserStack Samples
+projectName: FS Checkout Tests
 # Set `buildName` as the name of the job / testsuite being run
-buildName: browserstack build
+buildName: fs-browserstack build
 # `buildIdentifier` is a unique id to differentiate every execution that gets appended to
 # buildName. Choose your buildIdentifier format from the available expressions:
 # ${BUILD_NUMBER} (Default): Generates an incremental counter with every execution
@@ -24,10 +24,11 @@ buildIdentifier: '#${BUILD_NUMBER}' # Supports strings along with either/both ${
 # This property is needed to send test context to BrowserStack (test name, status)
 framework: testng
 
-source: testng:appium-sample-sdk:v1.1
+source: fastspring:test-android-checkout:v1.1
 
-app: /Users/kignatyev/codebase/sellers-simulation/android-with-webview-checkout/app/build/outputs/apk/release/app-release-unsigned.apk
-#app: ./LocalSample.apk #For running local tests
+#app: /Users/kignatyev/codebase/sellers-simulation/android-with-webview-checkout/app/build/outputs/apk/release/app-release-unsigned.apk
+#app: ./app-release-unsigned.apk
+app: bs://b2a20b0398b8d5b429dd0811ce896ef96d7d7344
 
 # =======================================
 # Platforms (Browsers / Devices to test)
@@ -43,9 +44,11 @@ platforms:
 #    osVersion: 11.0
 #    platformName: android
   - deviceName: Google Pixel 8 Pro
-    osVersion: 12.0
+    osVersion: 14.0
     platformName: android
 
+#appiumVersion: "2.19.0"
+automationName: "UIAutomator2"
 # =======================
 # Parallels per Platform
 # =======================
@@ -73,7 +76,8 @@ browserstackLocal: false # <boolean> (Default false)
 # ===================
 # Debugging features
 # ===================
+video: true
 debug: true # <boolean> # Set to true if you need screenshots for every selenium command ran
 networkLogs: false # <boolean> Set to true to enable HAR logs capturing
-consoleLogs: errors # <string> Remote browser's console debug levels to be printed (Default: errors)
+consoleLogs: verbose # <string> Remote browser's console debug levels to be printed (Default: errors)
 # Available options are `disable`, `errors`, `warnings`, `info`, `verbose` (Default: errors)

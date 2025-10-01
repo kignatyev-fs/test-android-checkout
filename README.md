@@ -16,5 +16,7 @@ Run tests
 ./push-test-sites-to-s3.sh
 
 #run tests
-mvn -P browserstack clean test
+mvn -P browserstack  clean test
+#debug tests
+mvn -P browserstack -Dmaven.surefire.debug clean test
 ```
