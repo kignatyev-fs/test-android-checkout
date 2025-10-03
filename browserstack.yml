@@ -37,12 +37,12 @@ app: bs://b2a20b0398b8d5b429dd0811ce896ef96d7d7344
 # Entire list available here -> (https://www.browserstack.com/list-of-browsers-and-platforms/automate)
 
 platforms:
-#  - deviceName: Samsung Galaxy S22 Ultra
-#    osVersion: 12.0
-#    platformName: android
-#  - deviceName: Samsung Galaxy S21
-#    osVersion: 11.0
-#    platformName: android
+  - deviceName: Samsung Galaxy S22 Ultra
+    osVersion: 12.0
+    platformName: android
+  - deviceName: Samsung Galaxy S21
+    osVersion: 11.0
+    platformName: android
   - deviceName: Google Pixel 8 Pro
     osVersion: 14.0
     platformName: android

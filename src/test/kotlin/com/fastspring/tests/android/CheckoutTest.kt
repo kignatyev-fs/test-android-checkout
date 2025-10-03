@@ -51,15 +51,8 @@ class CheckoutTest : AppiumTest() {
     }
 
     private fun executeCreditCardPurchase() {
-        val emailXpath = "//android.widget.EditText[@resource-id='contact-email']"
-        val fNameXpath = "//android.widget.EditText[@resource-id='contact-first-name']"
-        val lNameXpath = "//android.widget.EditText[@resource-id='contact-last-name']"
-        val ccNumXpath = "//android.widget.EditText[@resource-id='card-number']"
-        val ccExpireMMYYXpath = "//android.widget.EditText[@resource-id='card-expire-month-year']"
-        val ccSecurityXpath = "//android.widget.EditText[@resource-id='card-security']"
-        val postalCodeXpath = "//android.widget.EditText[@resource-id='postal']"
-        val buyButtonXpath = "//android.widget.Button[@text='Pay $110.30']" // bad button, must have ID
 
+        val buyButtonXpath = "//android.widget.Button[@text='Pay $110.30']" // bad button, must have ID
         val popupIframe = driver.findElement(By.id("fsc-popup-frame"))
         driver.switchTo().frame(popupIframe)
         val em = driver.findElement( By.id("contact-email"))
@@ -69,10 +62,10 @@ class CheckoutTest : AppiumTest() {
         fillInputAtId("contact-last-name", "Ignatyev")
         fillInputAtId("card-number", "4242424242424242")
         fillInputAtId("card-security", "*HRJX")
-        fillInputAtId("card-expire-month-yea", "1229")
+        fillInputAtId("card-expire-month-year", "1229")
         fillInputAtId("postal", "98034")
         Thread.sleep(5000)//need time to calculate taxes
-        clickOn(buyButtonXpath)
+        clickOn("//button[starts-with(normalize-space(.), 'Pay')]")
         Thread.sleep(5000)
     }
 
